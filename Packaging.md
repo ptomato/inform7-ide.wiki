@@ -6,7 +6,7 @@ You will do most of the work in a terminal, so open one before you begin. Any te
 
 When packaging, do not work from the officially released source code archive. It does not include certain distribution-specific files necessary for packaging. Instead, check out a working copy of the source code, and get it ready for compiling, like this:
 
-    git clone git://git.code.sf.net/p/gnome-inform7/code gnome-inform7
+    git clone https://github.com/ptomato/gnome-inform7
     cd gnome-inform7
     git checkout 6L02
     ./autogen.sh
