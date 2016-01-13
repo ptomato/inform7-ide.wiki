@@ -92,16 +92,14 @@ To test the package for common mistakes, type
 
     rpmlint -i gnome-inform7-6L02-1.fc20.i686.rpm
 
-As of 6F95, there should only be 1 error and 5 warnings about the package: (update this)
+As of 6F95, there should only be 3 errors and 1 warning about the package:
 
-* statically-linked-binary /usr/libexec/gnome-inform7/ni
-* no-version-in-last-changelog
-* non-conffile-in-etc /etc/gconf/schemas/gnome-inform7.schemas
-* no-manual-page-for-binary gnome-inform7
-* dangerous-command-in-%pre rm
-* dangerous-command-in-%post rm
+* E: statically-linked-binary /usr/libexec/gnome-inform7/ni
+* E: zero-length /usr/share/gnome-inform7/Resources/en/doc1.html
+* E: incorrect-fsf-address /usr/share/doc/gnome-inform7/frotz/COPYING
+* W: no-manual-page-for-binary gnome-inform7
 
-If you feel like writing a manpage to eliminate the manpage warning, feel free. The other five are harmless and should be ignored. (The "dangerous command" originates from a GConf macro that is certainly harmless.) If other warnings appear, then you should consider fixing them before releasing the package.
+If you feel like writing a manpage to eliminate the manpage warning, feel free. The other three are harmless and should be ignored. If other warnings appear, then you should consider fixing them before releasing the package.
 
 You can also verify that everything works by installing the package and running Inform.
 
