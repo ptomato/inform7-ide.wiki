@@ -146,12 +146,10 @@ I am not sure how harmless some of these are. I will work on reducing their numb
 
 ## Debian ##
 
-For Debian Wheezy (stable), proceed as for Ubuntu, with a slight change to how you should modify the `debian/changelog` file:
+For Debian Jessie (stable), proceed as for Ubuntu, with a slight change to how you should modify the `debian/changelog` file:
 
-    gnome-inform7 (6L02-1) wheezy; urgency=low
+    gnome-inform7 (6L02-1) jessie; urgency=low
 
       * Updated to 6L02.
 
      -- Philip Chimento <philip.chimento@gmail.com>  Tue, 06 Jul 2010 13:41:18 +0200
-
-You will also have to edit the `debian/control` file so that the package has a build dependency on `gstreamer0.10-dev` instead of `gstreamer1.0-dev`, and `gstreamer0.10-tools` instead of `gstreamer-tools`.
