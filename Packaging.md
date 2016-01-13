@@ -40,13 +40,13 @@ If you have previously configured to build an RPM or DEB package, first do
 Then
 
     make dist
-    mv gnome-inform7-6L02.tar.gz Gnome_UI_Source_6L02.tar.gz
+    mv gnome-inform7-6L02.tar.xz Gnome_UI_Source_6L02.tar.xz
 
 Renaming the file is because the Inform team prefers all the source code archives to have similar names.
 
 To test the package, type
 
-    tar xzf Gnome_UI_Source_6L02.tar.gz
+    tar xJf Gnome_UI_Source_6L02.tar.xz
     cp src/ni/ni gnome-inform7-6L02/src/ni
     cd gnome-inform7-6L02
     ./configure
