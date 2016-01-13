@@ -92,7 +92,7 @@ To test the package for common mistakes, type
 
     rpmlint -i gnome-inform7-6L02-1.fc20.i686.rpm
 
-As of 6F95, there should only be 3 errors and 1 warning about the package:
+As of 6M62, there should only be 3 errors and 1 warning about the package:
 
 * E: statically-linked-binary /usr/libexec/gnome-inform7/ni
 * E: zero-length /usr/share/gnome-inform7/Resources/en/doc1.html
@@ -128,17 +128,17 @@ To test the package for common mistakes, type
 
     lintian -i gnome-inform7_6L02-0ubuntu1_i386.deb
 
-This currently produces the following 1 error and 6 warnings:
+This currently, as of 6M62, produces the following 1 error and 6 warnings:
 
-* statically-linked-binary ./usr/lib/gnome-inform7/gnome-inform7/ni
-* wrong-name-for-upstream-changelog usr/share/doc/gnome-inform7/ChangeLog.gz
-* extra-license-file usr/share/doc/gnome-inform7/COPYING.gz
-* extra-license-file usr/share/doc/gnome-inform7/frotz/COPYING.gz
-* extra-license-file usr/share/doc/gnome-inform7/garglk/License.txt
-* embedded-javascript-library usr/share/gnome-inform7/Extensions/Reserved/Templates/Parchment/jquery.min.js
-* binary-without-manpage usr/bin/gnome-inform7
+* E: statically-linked-binary usr/lib/x86_64-linux-gnu/gnome-inform7/ni
+* W: wrong-name-for-upstream-changelog usr/share/doc/gnome-inform7/ChangeLog.gz
+* W: extra-license-file usr/share/doc/gnome-inform7/COPYING.gz
+* W: extra-license-file usr/share/doc/gnome-inform7/frotz/COPYING.gz
+* W: extra-license-file usr/share/doc/gnome-inform7/inform6/licence.txt.gz
+* W: embedded-javascript-library usr/share/gnome-inform7/Templates/Parchment/jquery.min.js please use libjs-jquery
+* W: binary-without-manpage usr/bin/gnome-inform7
 
-I am not sure how harmless some of these are. I will work on reducing their number, but for now, just ignore them. If new ones appear, consider fixing them.
+These are harmless, just ignore them. If new ones appear, consider fixing them.
 
 **TECHNICAL INFO**: This will first call `make dist` to create a clean source code archive, unpack it, and copy the files from the `debian` directory into it. Then it will call `dpkg-buildpackage -rfakeroot -D -us -uc` to build the package.
 
