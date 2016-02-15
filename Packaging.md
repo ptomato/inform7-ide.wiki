@@ -151,3 +151,36 @@ For Debian Jessie (stable), proceed as for Ubuntu, with a slight change to how y
       * Updated to 6L02.
 
      -- Philip Chimento <philip.chimento@gmail.com>  Tue, 06 Jul 2010 13:41:18 +0200
+
+## OpenSUSE ##
+
+Notes for building the openSUSE RPM:
+
+- prepare build folder:
+
+```sh
+mkdir -p $HOME/rpmbuild/SOURCES
+```
+
+- make sure openSUSE is up to date (some deps are not up to date in a fresh install of openSUSE 13.2):
+
+```sh
+sudo zypper patch
+```
+
+- install build env with dependencies:
+
+```sh
+sudo zypper install rpm-build autoconf automake libtool
+sudo zypper install fdupes libgoocanvas3-devel graphviz gtksourceview2-devel gtkspell-devel intltool libwebkitgtk-devel gconf2-devel gstreamer-devel update-desktop-files gettext-runtime
+```
+
+- download then copy both sources into `$HOME/rpmbuild/SOURCES`
+- (For 6M62) download patch https://github.com/ptomato/gnome-inform7/commit/69e873f68c12c60597372f41729667330394d19e.patch and save it as $HOME/rpmbuild/SOURCES/gettext-version.patch
+- download spec file `gnome-inform7.opensuse.spec`
+- adjust its version number and release number
+- build package
+
+```sh
+rpmbuild -bb gnome-inform7.opensuse.spec
+```
